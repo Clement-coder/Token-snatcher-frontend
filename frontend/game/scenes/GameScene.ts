@@ -2,6 +2,7 @@ import * as Phaser from 'phaser';
 import { TOKEN_CONFIG, TOKEN_RADIUS, SPAWN_INTERVAL_MS, RANKED_DURATION_SECONDS, FREE_DURATION_SECONDS, INITIAL_SPAWN_DELAY_MS, MAX_TOKENS_ON_SCREEN, DIFFICULTY_INTERVAL_SECONDS, DIFFICULTY_SPAWN_REDUCTION, MIN_SPAWN_INTERVAL_MS, GAME_WIDTH, GAME_HEIGHT } from '@/utils/constants';
 import { createScoreState, addScore, resetScore, ScoreState } from '@/utils/scoring';
 import { generateGridSpawnPoints, pickRandomTokenType, selectSpawnPositions, positionKey, SpawnPoint } from '@/utils/spawnLogic';
+import { playSpawnAnimation } from '@/game/spawnAnimation';
 
 interface GameConfig {
   mode: 'ranked' | 'free';
@@ -180,6 +181,8 @@ export class GameScene extends Phaser.Scene {
     const key = positionKey(pos.x, pos.y);
     this.occupiedPositions.add(key);
     this.tokens.push(container);
+
+    playSpawnAnimation(this, container);
 
     this.time.delayedCall(config.lifetimeMs, () => {
       this.removeToken(container);
